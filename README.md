@@ -10,7 +10,7 @@ financeira real. A marca usada ("Átria") é inventada só para o estudo.
 - **Login** (`#loginScreen`) — agência/conta, senha (com mostrar/ocultar),
   biometria e "esqueci minha senha". É **inerte**: ao "Entrar" apenas troca de
   tela; os campos são limpos e nada do login é persistido (sem cookies).
-- **Início** (tela principal) — saldo (editável pelo lápis e guardado só neste aparelho, no `localStorage`, chave `appBancario.saldo`), assistente BIA, favoritos (Pix,
+- **Início** (tela principal) — saldo (editável em Perfil → Modo demonstração e guardado só neste aparelho, no `localStorage`, chave `appBancario.saldo`), assistente BIA, favoritos (Pix,
   transferências, pagamentos, cartões, empréstimos, investimentos, Open Finance),
   ofertas e navegação inferior (Início, Chat, Shop, Perfil, Serviços), com bottom
   sheets demonstrativos. Sair volta para o login.
