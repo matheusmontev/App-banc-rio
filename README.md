@@ -1,21 +1,42 @@
-# Início — design reference
+# App Bancário — Reprodução acadêmica (PWA)
 
-This is a design mockup created in a visual design tool, exported as a
-standalone page. Treat it as a REFERENCE MOCKUP, not production code:
-the markup and inline styles carry the design's precise values — colors,
-font sizes, spacing, radii, shadows, layout — which an implementation
-should replicate faithfully in its own components and styling system
-rather than copy wholesale.
+Projeto de estudo de **front-end**: reproduzir com fidelidade a interface de um
+app bancário mobile. É um **app fictício**, **sem backend**, que **não valida,
+não armazena e não envia** nenhum dado — sem vínculo com qualquer instituição
+financeira real. A marca usada ("Átria") é inventada só para o estudo.
 
-## Contents
+## Telas
 
-- `Main.dc.html` — the artboard (a Design Component: an `<x-dc>`
-  template + a small logic class). The values to replicate live in its
-  inline `style="…"` attributes and the `<helmet><style>` block.
-- `support.js`, `vendor/react*.js` — the runtime that renders the
-  component in a browser; not part of the design.
+- **Login** (`#loginScreen`) — agência/conta, senha (com mostrar/ocultar),
+  biometria e "esqueci minha senha". É **inerte**: ao "Entrar" apenas troca de
+  tela; os campos são limpos e nada é persistido (sem `localStorage`, sem cookies).
+- **Início** (tela principal) — saldo, assistente BIA, favoritos (Pix,
+  transferências, pagamentos, cartões, empréstimos, investimentos, Open Finance),
+  ofertas e navegação inferior (Início, Chat, Shop, Perfil, Serviços), com bottom
+  sheets demonstrativos. Sair volta para o login.
 
-## Viewing
+## PWA
 
-Serve the folder (e.g. `python3 -m http.server`) and open `Main.dc.html`;
-some browsers block the scripts over file://.
+- `manifest.webmanifest` — nome, cores, `display: standalone`, ícones.
+- `sw.js` — service worker com cache do *app shell* (abre **offline** após a 1ª
+  visita). Nenhuma requisição sai para servidores externos além das fontes.
+- `icons/` — ícones 192/512 + maskable + apple-touch (marca genérica de estudo).
+- Meta tags de tela cheia para iOS/Android.
+
+### Instalar / testar
+Um service worker só funciona sob `http(s)` (não em `file://`). Sirva a pasta:
+
+```bash
+python3 -m http.server 8000
+# abra http://localhost:8000 e use "Instalar app" / "Adicionar à tela inicial"
+```
+
+Em produção, publique a pasta em qualquer host estático com HTTPS
+(GitHub Pages, Netlify, etc.) e a opção de instalação aparece no navegador.
+
+## Estrutura
+
+- `index.html` — app completo (HTML + CSS + JS, tela de login + principal).
+- `manifest.webmanifest`, `sw.js`, `icons/` — PWA.
+- `Main.dc.html`, `support.js`, `vendor/` — mockup de referência original
+  (Design Component), mantido como base de valores de design. Não é usado pelo PWA.

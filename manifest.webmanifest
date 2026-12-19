@@ -1,0 +1,19 @@
+{
+  "name": "App Bancário — Reprodução acadêmica",
+  "short_name": "App Bancário",
+  "description": "Reprodução acadêmica de uma interface de app bancário. Projeto de estudo de front-end — app fictício, sem backend e sem vínculo com qualquer instituição financeira real.",
+  "lang": "pt-BR",
+  "dir": "ltr",
+  "start_url": ".",
+  "scope": ".",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#C8143C",
+  "theme_color": "#C8143C",
+  "categories": ["education"],
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icons/maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
