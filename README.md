@@ -2,15 +2,15 @@
 
 Projeto de estudo de **front-end**: reproduzir com fidelidade a interface de um
 app bancário mobile. É um **app fictício**, **sem backend**, que **não valida,
-não armazena e não envia** nenhum dado — sem vínculo com qualquer instituição
+não envia** nenhum dado e **nunca guarda dados de login** — sem vínculo com qualquer instituição
 financeira real. A marca usada ("Átria") é inventada só para o estudo.
 
 ## Telas
 
 - **Login** (`#loginScreen`) — agência/conta, senha (com mostrar/ocultar),
   biometria e "esqueci minha senha". É **inerte**: ao "Entrar" apenas troca de
-  tela; os campos são limpos e nada é persistido (sem `localStorage`, sem cookies).
-- **Início** (tela principal) — saldo, assistente BIA, favoritos (Pix,
+  tela; os campos são limpos e nada do login é persistido (sem cookies).
+- **Início** (tela principal) — saldo (editável pelo lápis e guardado só neste aparelho, no `localStorage`, chave `appBancario.saldo`), assistente BIA, favoritos (Pix,
   transferências, pagamentos, cartões, empréstimos, investimentos, Open Finance),
   ofertas e navegação inferior (Início, Chat, Shop, Perfil, Serviços), com bottom
   sheets demonstrativos. Sair volta para o login.
