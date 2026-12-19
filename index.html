@@ -76,30 +76,6 @@
       }
     }
 
-    /* Status Bar simulada */
-    .status-bar {
-      position: absolute;
-      top: 0;
-      left: 0;
-      right: 0;
-      height: 38px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      padding: 0 24px;
-      color: #FFFFFF;
-      font-size: 13px;
-      font-weight: 600;
-      z-index: 20;
-      pointer-events: none;
-    }
-
-    .status-bar-icons {
-      display: flex;
-      gap: 6px;
-      align-items: center;
-    }
-
     /* Conteúdo com rolagem suave */
     .app-scroll-content {
       flex: 1;
@@ -139,7 +115,7 @@
     .header {
       position: relative;
       height: 318px;
-      padding: 42px 20px 0;
+      padding: calc(env(safe-area-inset-top) + 24px) 20px 0;
       background: var(--accent-gradient);
       color: #FFFFFF;
       display: flex;
@@ -769,7 +745,7 @@
     /* PÁGINAS ALTERNATIVAS (SHOP, PERFIL, SERVIÇOS) */
     .tab-view {
       display: none;
-      padding: 40px 20px 100px;
+      padding: calc(env(safe-area-inset-top) + 24px) 20px 100px;
     }
 
     .tab-view.active {
@@ -862,7 +838,7 @@
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      padding: 48px 28px 18px;
+      padding: calc(env(safe-area-inset-top) + 40px) 28px 18px;
       text-align: center;
     }
 
@@ -1108,19 +1084,9 @@
 
         <div class="login-badge" role="note">
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"></circle><path d="M12 8h.01M11 12h1v4h1"></path></svg>
-          <span>Reprodução acadêmica — app fictício, sem vínculo com qualquer banco real. Nenhum dado é salvo ou enviado; os campos são apenas demonstrativos.</span>
+          <span>Reprodução acadêmica — app fictício, sem vínculo com qualquer banco real. Os dados de login nunca são salvos nem enviados; só o saldo de demonstração fica guardado neste aparelho.</span>
         </div>
       </form>
-    </div>
-
-    <!-- Barra de Status Simulada -->
-    <div class="status-bar" id="statusBar">
-      <span id="statusClock">18:45</span>
-      <div class="status-bar-icons">
-        <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M12 3c-4.97 0-9 4.03-9 9 0 2.12.74 4.07 1.97 5.61L12 22l7.03-4.39C20.26 16.07 21 14.12 21 12c0-4.97-4.03-9-9-9z"/></svg>
-        <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M12 4C7.31 4 3.07 5.9 0 8.98L12 21 24 8.98C20.93 5.9 16.69 4 12 4z"/></svg>
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M17 4h-3V2h-4v2H7v18h10V4z"/></svg>
-      </div>
     </div>
 
     <!-- Toast de Notificações / Ações -->
@@ -1170,12 +1136,6 @@
                     <path d="M2 12s3.5-6.5 10-6.5S22 12 22 12s-3.5 6.5-10 6.5S2 12 2 12z"></path>
                     <circle cx="12" cy="12" r="3"></circle>
                     <path d="M4 20L20 4"></path>
-                  </svg>
-                </button>
-                <button class="btn-icon" id="btnEditBalance" aria-label="Editar saldo" title="Editar saldo">
-                  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
-                    <path d="M12 20h9"></path>
-                    <path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"></path>
                   </svg>
                 </button>
               </div>
@@ -1422,6 +1382,20 @@
             <span style="color: #999;">›</span>
           </div>
         </div>
+
+        <!-- MODO DEMONSTRAÇÃO -->
+        <h3 style="margin: 22px 4px 10px; font-size: 12px; font-weight: 700; letter-spacing: 0.6px; text-transform: uppercase; color: var(--text-subtle);">Modo demonstração</h3>
+        <div style="background: #FFFFFF; border-radius: var(--radius); box-shadow: var(--shadow-sm); overflow: hidden;">
+          <div id="btnDemoEditSaldo" role="button" tabindex="0" style="padding: 14px 18px; border-bottom: 1px solid #F0F0F4; display: flex; justify-content: space-between; align-items: center; cursor: pointer;">
+            <span style="font-size: 13px; font-weight: 600;">✏️ Editar saldo</span>
+            <span style="color: #999;">›</span>
+          </div>
+          <div id="btnDemoResetSaldo" role="button" tabindex="0" style="padding: 14px 18px; display: flex; justify-content: space-between; align-items: center; cursor: pointer;">
+            <span style="font-size: 13px; font-weight: 600;">↺ Restaurar saldo original</span>
+            <span style="color: #999;">›</span>
+          </div>
+        </div>
+        <p style="margin: 8px 4px 0; font-size: 11px; color: var(--text-subtle); line-height: 16px;">Valores de demonstração, guardados só neste aparelho.</p>
       </div>
     </div>
 
@@ -1556,6 +1530,18 @@
         ]
       };
 
+      // Saldo guardado no localStorage (só o valor de demonstração — nunca dados de login)
+      const SALDO_KEY = 'appBancario.saldo';
+      try {
+        const salvo = parseFloat(localStorage.getItem(SALDO_KEY));
+        if (Number.isFinite(salvo) && salvo >= 0) state.saldo = salvo;
+      } catch (e) { /* localStorage indisponível (ex.: modo privado) — segue com o padrão */ }
+
+      function salvarSaldo() {
+        try { localStorage.setItem(SALDO_KEY, String(state.saldo)); }
+        catch (e) { console.warn('Não foi possível salvar o saldo:', e); }
+      }
+
       // Elementos do DOM
       const balanceAmount = document.getElementById('balanceAmount');
       const btnToggleBalance = document.getElementById('btnToggleBalance');
@@ -1578,17 +1564,6 @@
       const dots = document.querySelectorAll('.dot');
       const bannerCartao = document.getElementById('bannerCartao');
 
-      // Relógio em tempo real
-      function updateClock() {
-        const now = new Date();
-        const h = String(now.getHours()).padStart(2, '0');
-        const m = String(now.getMinutes()).padStart(2, '0');
-        const clockEl = document.getElementById('statusClock');
-        if (clockEl) clockEl.textContent = `${h}:${m}`;
-      }
-      updateClock();
-      setInterval(updateClock, 30000);
-
       // Exibir Toast
       function showToast(msg) {
         toastMsg.textContent = msg;
@@ -1604,6 +1579,7 @@
       }
 
       function updateBalanceDisplay() {
+        salvarSaldo();
         if (state.saldoVisivel) {
           balanceAmount.textContent = formatMoney(state.saldo);
           eyeIcon.innerHTML = `
@@ -1619,6 +1595,8 @@
           `;
         }
       }
+
+      updateBalanceDisplay(); // mostra o saldo salvo ao abrir o app
 
       btnToggleBalance.addEventListener('click', () => {
         state.saldoVisivel = !state.saldoVisivel;
@@ -1638,7 +1616,7 @@
         return parseFloat(s);
       }
 
-      document.getElementById('btnEditBalance').addEventListener('click', () => {
+      function openEditBalance() {
         const html = `
           <div style="padding: 4px 0;">
             <p style="font-size: 13px; color: var(--text-muted); margin-bottom: 14px;">
@@ -1673,6 +1651,20 @@
 
         document.getElementById('btnSaveBalance').addEventListener('click', salvar);
         input.addEventListener('keypress', (e) => { if (e.key === 'Enter') salvar(); });
+      }
+
+      const SALDO_ORIGINAL = 360.17;
+      function bindAction(id, fn) {
+        const el = document.getElementById(id);
+        el.addEventListener('click', fn);
+        el.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); fn(); } });
+      }
+      bindAction('btnDemoEditSaldo', openEditBalance);
+      bindAction('btnDemoResetSaldo', () => {
+        state.saldo = SALDO_ORIGINAL;
+        state.saldoVisivel = true;
+        updateBalanceDisplay();
+        showToast('Saldo restaurado para ' + formatMoney(state.saldo));
       });
 
       // Abrir e fechar Modal/Sheet

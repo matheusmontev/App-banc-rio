@@ -3,7 +3,7 @@
  * Faz cache do "app shell" para que a interface abra offline depois da 1ª visita.
  * Não há backend: nada é enviado para servidor nenhum.
  */
-const CACHE = 'app-bancario-estudo-v2';
+const CACHE = 'app-bancario-estudo-v4';
 
 const ASSETS = [
   './',
